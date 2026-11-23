@@ -1,0 +1,49 @@
+{
+  "source_model": "models\\baf_model.joblib",
+  "model_selected_on_dev": "HistGradientBoosting",
+  "operational_threshold_chosen_on_dev": 0.7434124267831105,
+  "target_fpr": 0.05,
+  "development_month2": {
+    "operational_fixed_threshold": {
+      "n": 136979,
+      "fraud_n": 1198,
+      "fraud_rate": 0.008745866154666044,
+      "TP": 641,
+      "FP": 6776,
+      "TN": 129005,
+      "FN": 557,
+      "TPR": 0.5350584307178631,
+      "FPR": 0.04990388935123471,
+      "fraud_precision": 0.08642308210866928,
+      "roc_auc": 0.8856240922867804,
+      "threshold": 0.7434124267831105
+    },
+    "roc_diagnostic": {
+      "tpr_at_fpr_5_roc_interpolated": 0.5350584307178631,
+      "tpr_at_fpr_le_5_empirical_best": 0.5350584307178631,
+      "roc_auc": 0.8856240922867804
+    }
+  },
+  "final_month3": {
+    "operational_fixed_threshold": {
+      "n": 150936,
+      "fraud_n": 1392,
+      "fraud_rate": 0.009222451900143107,
+      "TP": 959,
+      "FP": 13045,
+      "TN": 136499,
+      "FN": 433,
+      "TPR": 0.6889367816091954,
+      "FPR": 0.0872318514952121,
+      "fraud_precision": 0.06848043416166809,
+      "roc_auc": 0.9114098526186272,
+      "threshold": 0.7434124267831105
+    },
+    "roc_diagnostic": {
+      "tpr_at_fpr_5_roc_interpolated": 0.5675287356321839,
+      "tpr_at_fpr_le_5_empirical_best": 0.5675287356321839,
+      "roc_auc": 0.9114098526186272
+    }
+  },
+  "warning": "ROC TPR@5% pada bulan 3 dihitung RETROSPEKTIF hanya untuk pelaporan. Tidak membuktikan threshold operasional memenuhi FPR<=5%; jangan memilih threshold baru berdasarkan bulan 3."
+}
