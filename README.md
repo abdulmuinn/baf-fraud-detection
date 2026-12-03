@@ -41,3 +41,83 @@ Untuk analisis ROC tambahan, jalankan `python evaluasi_roc_tanpa_retrain.py`. No
 Model tersimpan di `models/baf_model.joblib`, dan pengujian reload menghasilkan prediksi identik. Laporan berada di folder `reports/`. Dua unit test telah lulus.
 
 Keterbatasan utama mencakup data sintetis, periode observasi terbatas, dan ketidakstabilan FPR operasional antarbulan.
+
+## Model Deployment — FastAPI
+
+Model HistGradientBoosting yang sudah dilatih disimpan
+dalam format `.joblib` dan digunakan melalui FastAPI.
+
+API menyediakan dua endpoint:
+
+- `GET /health`: Memeriksa status server dan model.
+- `POST /predict`: Menerima 29 fitur pengajuan rekening
+  dan menghasilkan prediksi risiko fraud.
+
+### Menjalankan API
+
+Aktifkan virtual environment, lalu jalankan di CMD:
+
+```cmd
+set "BAF_API_KEY=ISI_KUNCI_LOKAL"
+python -m uvicorn main:app --reload
+```
+
+Ganti `ISI_KUNCI_LOKAL` dengan API key untuk pengujian.
+Jangan menyimpan kunci asli di GitHub.
+
+Dokumentasi Swagger:
+http://127.0.0.1:8000/docs
+
+### Format Request
+
+Method: POST
+
+Endpoint: http://127.0.0.1:8000/predict
+
+Header:
+- `Content-Type: application/json`
+- `x-api-key: <API_KEY>`
+
+Body menggunakan format JSON:
+
+```json
+{
+  "features": {
+    "...": "29 fitur sesuai model"
+  }
+}
+```
+
+Contoh lengkap tersedia dalam Postman Collection.
+
+### Format Response
+
+API mengembalikan:
+- `model_name`: Nama model ML
+- `model_version`: Identitas versi model
+- `fraud_score`: Skor prediksi fraud
+- `is_fraud`: Keputusan fraud atau bukan
+- `threshold`: Batas keputusan model
+
+### Hasil Pengujian
+
+| Pengujian | HTTP Status |
+|---|---|
+| Health Check | 200 OK |
+| Prediksi dengan API Key benar | 200 OK |
+| API Key salah | 403 Forbidden |
+| Tanpa API Key | 403 Forbidden |
+| Fitur tidak lengkap | 422 Unprocessable Content |
+
+Pengujian dilakukan menggunakan Swagger dan Postman.
+
+API masih dijalankan secara lokal dan belum
+dipublikasikan ke server produksi.
+
+### Postman Collection
+
+File `BAF_Fraud_Detection.postman_collection.json`
+berisi lima skenario pengujian.
+
+Import file tersebut ke Postman dan atur variabel
+`baf_api_key` secara lokal sebelum menjalankan request.

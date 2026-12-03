@@ -1,0 +1,213 @@
+{
+  "info": {
+    "_postman_id": "546f4ee4-867d-4614-9938-e1f4c5b17195",
+    "name": "BAF Fraud Detection API",
+    "description": "### Welcome to Postman! This is your first collection. \n\nCollections are your starting point for building and testing APIs. You can use this one to:\n\n• Group related requests\n• Test your API in real-world scenarios\n• Document and share your requests\n\nUpdate the name and overview whenever you’re ready to make it yours.\n\n[Learn more about Postman Collections.](https://learning.postman.com/docs/collections/collections-overview/)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "56805968",
+    "_collection_link": "https://go.postman.co/collection/56805968-546f4ee4-867d-4614-9938-e1f4c5b17195?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://127.0.0.1:8000/health",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "health"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "predict - valid key",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "{{baf_api_key}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"features\": {\r\n    \"income\": 0.3,\r\n    \"name_email_similarity\": 0.986506310633034,\r\n    \"prev_address_months_count\": -1,\r\n    \"current_address_months_count\": 25,\r\n    \"customer_age\": 40,\r\n    \"days_since_request\": 0.0067353870811739,\r\n    \"intended_balcon_amount\": 102.45371092469456,\r\n    \"payment_type\": \"AA\",\r\n    \"zip_count_4w\": 1059,\r\n    \"velocity_6h\": 13096.035018400871,\r\n    \"velocity_24h\": 7850.955007125409,\r\n    \"velocity_4w\": 6742.080561007602,\r\n    \"bank_branch_count_8w\": 5,\r\n    \"date_of_birth_distinct_emails_4w\": 5,\r\n    \"employment_status\": \"CB\",\r\n    \"credit_risk_score\": 163,\r\n    \"email_is_free\": 1,\r\n    \"housing_status\": \"BC\",\r\n    \"phone_home_valid\": 0,\r\n    \"phone_mobile_valid\": 1,\r\n    \"bank_months_count\": 9,\r\n    \"has_other_cards\": 0,\r\n    \"proposed_credit_limit\": 1500.0,\r\n    \"foreign_request\": 0,\r\n    \"source\": \"INTERNET\",\r\n    \"session_length_in_minutes\": 16.224843433978073,\r\n    \"device_os\": \"linux\",\r\n    \"keep_alive_session\": 1,\r\n    \"device_distinct_emails_8w\": 1\r\n  }\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/predict",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "predict"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Predict - Invalid Key",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "admin1234",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"features\": {\r\n    \"income\": 0.3,\r\n    \"name_email_similarity\": 0.986506310633034,\r\n    \"prev_address_months_count\": -1,\r\n    \"current_address_months_count\": 25,\r\n    \"customer_age\": 40,\r\n    \"days_since_request\": 0.0067353870811739,\r\n    \"intended_balcon_amount\": 102.45371092469456,\r\n    \"payment_type\": \"AA\",\r\n    \"zip_count_4w\": 1059,\r\n    \"velocity_6h\": 13096.035018400871,\r\n    \"velocity_24h\": 7850.955007125409,\r\n    \"velocity_4w\": 6742.080561007602,\r\n    \"bank_branch_count_8w\": 5,\r\n    \"date_of_birth_distinct_emails_4w\": 5,\r\n    \"employment_status\": \"CB\",\r\n    \"credit_risk_score\": 163,\r\n    \"email_is_free\": 1,\r\n    \"housing_status\": \"BC\",\r\n    \"phone_home_valid\": 0,\r\n    \"phone_mobile_valid\": 1,\r\n    \"bank_months_count\": 9,\r\n    \"has_other_cards\": 0,\r\n    \"proposed_credit_limit\": 1500.0,\r\n    \"foreign_request\": 0,\r\n    \"source\": \"INTERNET\",\r\n    \"session_length_in_minutes\": 16.224843433978073,\r\n    \"device_os\": \"linux\",\r\n    \"keep_alive_session\": 1,\r\n    \"device_distinct_emails_8w\": 1\r\n  }\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/predict",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "predict"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Predict - No Key",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "",
+            "type": "text",
+            "disabled": true
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"features\": {\r\n    \"income\": 0.3,\r\n    \"name_email_similarity\": 0.986506310633034,\r\n    \"prev_address_months_count\": -1,\r\n    \"current_address_months_count\": 25,\r\n    \"customer_age\": 40,\r\n    \"days_since_request\": 0.0067353870811739,\r\n    \"intended_balcon_amount\": 102.45371092469456,\r\n    \"payment_type\": \"AA\",\r\n    \"zip_count_4w\": 1059,\r\n    \"velocity_6h\": 13096.035018400871,\r\n    \"velocity_24h\": 7850.955007125409,\r\n    \"velocity_4w\": 6742.080561007602,\r\n    \"bank_branch_count_8w\": 5,\r\n    \"date_of_birth_distinct_emails_4w\": 5,\r\n    \"employment_status\": \"CB\",\r\n    \"credit_risk_score\": 163,\r\n    \"email_is_free\": 1,\r\n    \"housing_status\": \"BC\",\r\n    \"phone_home_valid\": 0,\r\n    \"phone_mobile_valid\": 1,\r\n    \"bank_months_count\": 9,\r\n    \"has_other_cards\": 0,\r\n    \"proposed_credit_limit\": 1500.0,\r\n    \"foreign_request\": 0,\r\n    \"source\": \"INTERNET\",\r\n    \"session_length_in_minutes\": 16.224843433978073,\r\n    \"device_os\": \"linux\",\r\n    \"keep_alive_session\": 1,\r\n    \"device_distinct_emails_8w\": 1\r\n  }\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/predict",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "predict"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Predict - Missing Feature",
+      "request": {
+        "auth": {
+          "type": "noauth"
+        },
+        "method": "POST",
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "{{baf_api_key}}",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n  \"features\": {\r\n    \"name_email_similarity\": 0.986506310633034,\r\n    \"prev_address_months_count\": -1,\r\n    \"current_address_months_count\": 25,\r\n    \"customer_age\": 40,\r\n    \"days_since_request\": 0.0067353870811739,\r\n    \"intended_balcon_amount\": 102.45371092469456,\r\n    \"payment_type\": \"AA\",\r\n    \"zip_count_4w\": 1059,\r\n    \"velocity_6h\": 13096.035018400871,\r\n    \"velocity_24h\": 7850.955007125409,\r\n    \"velocity_4w\": 6742.080561007602,\r\n    \"bank_branch_count_8w\": 5,\r\n    \"date_of_birth_distinct_emails_4w\": 5,\r\n    \"employment_status\": \"CB\",\r\n    \"credit_risk_score\": 163,\r\n    \"email_is_free\": 1,\r\n    \"housing_status\": \"BC\",\r\n    \"phone_home_valid\": 0,\r\n    \"phone_mobile_valid\": 1,\r\n    \"bank_months_count\": 9,\r\n    \"has_other_cards\": 0,\r\n    \"proposed_credit_limit\": 1500.0,\r\n    \"foreign_request\": 0,\r\n    \"source\": \"INTERNET\",\r\n    \"session_length_in_minutes\": 16.224843433978073,\r\n    \"device_os\": \"linux\",\r\n    \"keep_alive_session\": 1,\r\n    \"device_distinct_emails_8w\": 1\r\n  }\r\n}\r\n",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "http://127.0.0.1:8000/predict",
+          "protocol": "http",
+          "host": [
+            "127",
+            "0",
+            "0",
+            "1"
+          ],
+          "port": "8000",
+          "path": [
+            "predict"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
