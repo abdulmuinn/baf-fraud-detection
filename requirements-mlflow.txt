@@ -1,2 +1,3 @@
--r requirements.txt
+# Optional MLflow only. Install alongside existing project environment.
+# Tidak menginstal ulang notebook/JupyterLab; hindari Windows long-path error.
 mlflow==3.4.0
