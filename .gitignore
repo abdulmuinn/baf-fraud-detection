@@ -8,3 +8,8 @@ data/*.csv
 # Local MLflow tracking store (jangan commit ke repo)
 mlruns/
 mlartifacts/
+
+# VPS MLflow SQLite metadata
+mlflow.db
+mlflow.db-shm
+mlflow.db-wal
