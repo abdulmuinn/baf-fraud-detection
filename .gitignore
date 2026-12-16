@@ -4,3 +4,7 @@ __pycache__/
 *.pyc
 data/*.csv
 !data/.gitkeep
+
+# Local MLflow tracking store (jangan commit ke repo)
+mlruns/
+mlartifacts/
