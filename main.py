@@ -3,6 +3,9 @@ from pathlib import Path
 from typing import Any
 import hashlib
 import math
+import time
+
+from prediction_tracking import setup_prediction_tracking, record_prediction_trace
 
 import joblib
 import pandas as pd
@@ -22,6 +25,7 @@ async def lifespan(app: FastAPI):
     app.state.version = hashlib.sha256(
         MODEL_PATH.read_bytes()
     ).hexdigest()[:12]
+    setup_prediction_tracking()
     yield
 
 
@@ -77,6 +81,7 @@ def health_check():
     dependencies=[Depends(verify_api_key)]
 )
 def predict(request: PredictionRequest):
+    started_at = time.perf_counter()
     artifact = app.state.artifact
 
     expected = artifact["feature_columns"]
@@ -130,10 +135,12 @@ def predict(request: PredictionRequest):
 
     threshold = float(artifact["threshold"])
 
-    return {
+    response = {
         "model_name": artifact["selected_model"],
         "model_version": app.state.version,
         "fraud_score": score,
         "is_fraud": bool(score >= threshold),
         "threshold": threshold
     }
+    record_prediction_trace(features, response, (time.perf_counter() - started_at) * 1000)
+    return response
