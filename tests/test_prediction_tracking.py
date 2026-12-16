@@ -1,7 +1,6 @@
 """Unit test sanitasi dan integrasi trace tanpa server MLflow eksternal."""
 import json
 import os
-import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -52,13 +51,21 @@ class PredictionTracingTests(unittest.TestCase):
                     self.assertEqual(response.status_code, 403)
                     trace.assert_not_called()
 
-    def test_tracking_failure_does_not_break_prediction(self):
+    def test_missing_feature_does_not_record_trace(self):
         payload = json.loads((ROOT / "contoh_request.json").read_text(encoding="utf-8"))
+        payload["features"].pop("income")
         with patch.dict(os.environ, {"BAF_API_KEY": "test-key", "BAF_MLFLOW_ENABLED": "0"}):
-            with patch("main.record_prediction_trace", side_effect=RuntimeError("MLflow down")):
-                # Unit level below checks this function's contract; record_prediction_trace
-                # itself must suppress MLflow errors. Do not mock it to raise in a real API test.
-                pass
+            with patch("main.record_prediction_trace") as trace:
+                with TestClient(app) as client:
+                    response = client.post("/predict", headers={"x-api-key": "test-key"}, json=payload)
+                    self.assertEqual(response.status_code, 422)
+                    trace.assert_not_called()
+
+    def test_disabled_tracking_returns_false(self):
+        from prediction_tracking import setup_prediction_tracking, record_prediction_trace
+        with patch.dict(os.environ, {"BAF_MLFLOW_ENABLED": "0"}):
+            self.assertFalse(setup_prediction_tracking())
+            self.assertFalse(record_prediction_trace({"income": 1}, {"is_fraud": False}, 1.0))
 
 
 if __name__ == "__main__":
